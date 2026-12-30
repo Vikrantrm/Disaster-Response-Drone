@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 366" width="1120" height="366" role="img" aria-labelledby="title description">
+  <title id="title">How the quadcopter responds to the pilot</title>
+  <desc id="description">The receiver passes pilot input to the flight controller. Four electronic speed controllers drive four motors. The onboard sensors measure the motion of the aircraft and provide feedback for the next adjustment.</desc>
+  <defs>
+    <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.05" fill="#cfdde5"/>
+    </pattern>
+    <g id="rotor" stroke="#133245" stroke-width="3.2">
+      <circle r="24" stroke-dasharray="3 4" stroke-width="1.5" fill="#f4fafc" stroke="#81acbd"/>
+      <path d="M-2 -1 C-5 -6 -7 -14 -3 -21 C3 -23 2 -9 2 -1 M2 1 C5 6 7 14 3 21 C-3 23 -2 9 -2 1" fill="#137c78" stroke="#137c78"/>
+      <circle r="4" fill="#fff"/>
+    </g>
+    <g id="esc" stroke-width="3.4" stroke="#133245">
+      <path d="M-49 0h20 M29 -6h19 M29 0h19 M29 6h19"/>
+      <rect x="-30" y="-10" width="60" height="20" rx="4" fill="#e1efef"/>
+      <path d="M-19 -4v8m8 -8v8m8 -8v8m8 -8v8" stroke="#137c78" stroke-width="2.8"/>
+      <circle cx="19" cy="0" r="3" fill="#df702f" stroke="none"/>
+    </g>
+    <g id="flow" stroke="#137c78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M0 0h83m-13 -12 13 12 -13 12"/>
+    </g>
+  </defs>
+  <rect width="1120" height="366" fill="#f4f8fa" rx="16"/>
+  <rect width="1120" height="366" fill="url(#grid)" rx="16"/>
+  <g fill="none" stroke="#133245" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Pilot transmitter -->
+    <g transform="translate(145,117)">
+      <path d="M-36 -39v-13h72v13M0 -39v-29M-49 -31l-6 -12M49 -31l6 -12"/>
+      <path d="M-55 -28l21 -11h68l21 11 9 70q0 12 -12 12h-12l-10 -15h-60l-10 15h-12q-12 0 -12 -12z" fill="#fff"/>
+      <g fill="#d7efec"><circle cx="-31" cy="-4" r="17"/><circle cx="31" cy="-4" r="17"/></g>
+      <g stroke="#137c78" stroke-width="5"><path d="M-31 -4l4 -6M31 -4l-5 3"/><rect x="-18" y="17" width="36" height="13" rx="2" fill="#d7efec" stroke-width="3"/></g>
+      <circle cy="-19" r="4" fill="#df702f" stroke="none"/>
+    </g>
+    <use xlink:href="#flow" x="240" y="112"/>
+    <!-- Flight controller -->
+    <g transform="translate(420,112)">
+      <rect x="-62" y="-56" width="124" height="112" rx="10" fill="#fff"/>
+      <path d="M-38 -56v-13h26v13m25 0v-13h26v13M-48 46h34m27 0h34M-48 -41h18m60 0h18" stroke-width="4"/>
+      <rect x="-24" y="-23" width="48" height="48" rx="4" fill="#d7efec"/>
+      <path d="M-14 -33v10M0 -33v10M14 -33v10M-14 25v10M0 25v10M14 25v10M-34 -13h10M-34 1h10M-34 15h10M24 -13h10M24 1h10M24 15h10" stroke-width="3.5"/>
+      <path d="M0 -13l12 27 -12 -6 -12 6Z" fill="#137c78" stroke="none"/>
+      <g stroke="none" fill="#df702f"><circle cx="-48" cy="-10" r="4"/><circle cx="-48" cy="4" r="4"/></g>
+      <path d="M48 -16v34" stroke-dasharray="1 7" stroke-width="3.5"/>
+    </g>
+    <use xlink:href="#flow" x="516" y="112"/>
+    <!-- Four motor controllers -->
+    <g transform="translate(693,112)">
+      <use xlink:href="#esc" y="-48"/><use xlink:href="#esc" y="-16"/>
+      <use xlink:href="#esc" y="16"/><use xlink:href="#esc" y="48"/>
+    </g>
+    <use xlink:href="#flow" x="782" y="112"/>
+    <!-- Quadcopter, top view -->
+    <g transform="translate(965,112)">
+      <path d="M-50 -48l100 96M-50 48l100 -96" stroke-width="13"/>
+      <rect x="-22" y="-29" width="44" height="58" rx="11" fill="#fff"/>
+      <path d="M0 -16l11 20 -11 -5 -11 5Z" fill="#df702f" stroke="none"/>
+      <path d="M-7 15h14" stroke="#137c78" stroke-width="3.5"/>
+      <use xlink:href="#rotor" transform="translate(-50 -48) rotate(36)"/>
+      <use xlink:href="#rotor" transform="translate(50 -48) rotate(-36)"/>
+      <use xlink:href="#rotor" transform="translate(-50 48) rotate(-36)"/>
+      <use xlink:href="#rotor" transform="translate(50 48) rotate(36)"/>
+    </g>
+    <path d="M965 252v37q0 12 -12 12h-521q-12 0 -12 -12v-37" stroke="#b85a26" stroke-width="4" stroke-dasharray="6 8"/>
+    <path d="M410 263l10 -12 10 12" stroke="#b85a26" stroke-width="4"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" fill="#133245" font-weight="700" font-size="28">
+    <text x="145" y="223">Radio link</text>
+    <text x="420" y="223">Flight controller</text>
+    <text x="693" y="223">4 ESCs</text>
+    <text x="965" y="223">4 motors</text>
+    <rect x="555" y="275" width="275" height="54" fill="#f4f8fa"/>
+    <text x="692" y="310" font-size="26" fill="#984312">Sensor feedback</text>
+  </g>
+</svg>
